@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FRAMECODE — Digital creative studio</title>
+<meta name="claude:search" content="Website for FRAMECODE, a digital creative agency. Visitors explore its team, services and sample concept projects, and find contact buttons. Dark cinematic design with a 3D chrome frame sculpture, blue and violet light.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--fg:#fff;--mute:#9a9aa8;--blue:#2457ff;--uv:#8b2cff;--ice:#9fd0ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font:300 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Syne,system-ui,sans-serif;line-height:1;letter-spacing:-.035em}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+section,footer{position:relative;padding:14vh 5vw}
+h2{font-size:clamp(2.4rem,10vw,11rem);margin-bottom:9vh}
+.big{font:600 clamp(1.7rem,3.8vw,4rem)/1.2 Syne,system-ui,sans-serif;letter-spacing:-.025em;max-width:24ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:5vw;margin-top:10vh;color:#c6c6d0;font-size:1.15rem}.cols h3,.step h3{font-size:clamp(1.5rem,2.4vw,2.4rem);color:#fff;margin-bottom:14px}
+.step{display:grid;grid-template-columns:1fr 3fr 4fr;gap:4vw;padding:8vh 0;border-top:1px solid #ffffff24;font-size:1.15rem}.step>b{font:800 clamp(3rem,8vw,8rem)/1 Syne,sans-serif;color:transparent;-webkit-text-stroke:1px var(--ice)}
+.val{padding:7vh 0}.val:nth-child(even){text-align:right}.val h3{font-size:clamp(2.4rem,7vw,7rem);margin-bottom:14px}.val p{color:var(--mute);max-width:44ch}.val:nth-child(even) p{margin-left:auto}
+.person ul{list-style:none;margin-top:28px}.person li{padding:12px 0;border-bottom:1px solid #ffffff1f}.person .bio{margin-top:18px;color:var(--mute);max-width:46ch}
+details{border-bottom:1px solid #ffffff24;padding:32px 0}summary{cursor:pointer;font:700 clamp(1.3rem,2.8vw,2.6rem)/1.2 Syne,sans-serif}details p{margin-top:18px;max-width:60ch;color:#c6c6d0}
+@media(max-width:760px){.step{grid-template-columns:1fr;gap:16px}.val:nth-child(n){text-align:left}.val:nth-child(n) p{margin-left:0}}
+.grad{background:linear-gradient(100deg,#fff 15%,var(--ice),var(--blue),var(--uv),#fff 90%);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:300%}}
+.aura{position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 75% 30%,#2457ff33,transparent),radial-gradient(35% 40% at 15% 75%,#8b2cff2b,transparent);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-6%) rotate(8deg)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 5vw 18px;backdrop-filter:blur(14px);background:#05050599}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:.14em;display:flex;gap:12px;align-items:center}
+.mark{width:20px;height:20px;border:2px solid #fff;box-shadow:6px 6px 0 -2px var(--blue)}
+nav div:last-child{display:flex;gap:28px;font-size:.9rem}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:7vh}
+h1{position:relative;z-index:2;font-size:clamp(2.3rem,7.4vw,8.6rem);text-transform:uppercase;pointer-events:none}
+.line{display:block;overflow:hidden;padding-bottom:.08em}.line>span{display:block}
+.line:nth-child(3),.line:nth-child(4){text-align:right}
+.stage{position:absolute;top:10vh;left:0;right:0;height:62vh;perspective:1100px;display:grid;place-items:center}
+.rig{position:relative;width:min(38vw,44vh);aspect-ratio:1;transform-style:preserve-3d;transition:transform .5s ease-out;transform:rotateX(calc(var(--my,0)*-24deg)) rotateY(calc(var(--mx,0)*32deg))}
+.spin{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotateY(360deg) rotateZ(360deg)}}
+.fr{position:absolute;inset:0;border:14px solid;border-image:linear-gradient(calc(var(--i)*47deg),#fff,#30313b 25%,#c9d4ff 45%,#111 60%,var(--blue) 80%,var(--uv)) 1;transform:rotateX(calc(var(--i)*31deg)) rotateY(calc(var(--i)*43deg)) scale(calc(1 - var(--i)*.12));filter:drop-shadow(0 0 16px #2457ff88)}
+.orb{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#8a92b5 18%,#14151d 55%,var(--blue) 88%,#c3a0ff);box-shadow:0 0 40px #2457ff66;animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{to{translate:12px -34px}}
+.core{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(#fff,var(--blue) 30%,var(--uv) 55%,transparent 72%);filter:blur(8px);animation:pulse 4s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.35);opacity:.7}}
+.lead{max-width:34ch;color:var(--mute);margin-top:4vh}
+.mag{display:inline-block;padding:17px 34px;border-radius:99px;border:1px solid #ffffff38;background:linear-gradient(120deg,#ffffff14,#ffffff03);backdrop-filter:blur(12px);font-weight:600;transition:box-shadow .3s,border-color .3s}
+.mag:hover{border-color:var(--ice);box-shadow:0 0 45px #2457ff88}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.person{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;margin-bottom:16vh}
+.person:nth-of-type(even) .art{order:2}
+.art{height:min(72vh,560px);position:relative;overflow:hidden;display:grid;place-items:center;font:800 clamp(8rem,22vw,20rem)/1 Syne,sans-serif}
+.a0{background:repeating-linear-gradient(0deg,#2457ff22 0 1px,transparent 1px 26px),linear-gradient(160deg,#0a1240,#050505);clip-path:polygon(0 0,82% 0,100% 14%,100% 100%,0 100%)}
+.a1{background:conic-gradient(from 200deg at 70% 30%,#050505,#8b2cff,#ff9ee8,#2457ff,#050505);border-radius:50% 50% 0 0}
+.a2{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 38px,#9fd0ff30 39px 40px),radial-gradient(#10308a,#050505 70%);border-radius:50%;height:auto;aspect-ratio:1}
+.art b{-webkit-text-stroke:1px #fff;color:#ffffff10}
+h3{font-size:clamp(2.6rem,6vw,6rem)}.role{color:var(--ice);margin:14px 0 26px;font-weight:600}.person .role+p{max-width:34ch;font-size:1.25rem;color:#d5d5de}
+.svc{position:sticky;top:calc(90px + var(--i)*14px + env(safe-area-inset-top,0px));min-height:58vh;margin-bottom:6vh;padding:5vw;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#0a0a10;border:1px solid #ffffff1f}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--x,85%) var(--y,20%),var(--c),transparent 65%);opacity:.45;transition:opacity .4s}.svc:hover::before{opacity:.95}
+.svc>*{position:relative}.svc h3{max-width:12ch}.svc p{max-width:42ch}
+.shape{position:absolute!important;right:6%;top:12%;width:min(24vw,240px);aspect-ratio:1;transition:transform .9s cubic-bezier(.2,.8,.2,1);border:22px solid #ffffff30;box-shadow:inset 0 0 40px #fff5,0 0 60px #0008}
+.svc:hover .shape{transform:rotate(135deg) scale(1.15)}
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:8vh 3vw}
+.proj{grid-column:span 7}.proj:nth-child(2){grid-column:9/span 4;margin-top:18vh}.proj:nth-child(3){grid-column:3/span 9}
+.shot{aspect-ratio:4/3;border-radius:6px;overflow:hidden;display:grid;place-items:center;perspective:900px}
+.proj:nth-child(2) .shot{aspect-ratio:3/4}.proj:nth-child(3) .shot{aspect-ratio:16/9}
+.shot>div{transition:transform .8s cubic-bezier(.2,.8,.2,1)}.proj:hover .shot>div{transform:none;scale:1.05}
+.screen{width:76%;aspect-ratio:16/10;background:#08080c;border-radius:12px;padding:7%;transform:rotateY(-22deg) rotateX(10deg);box-shadow:30px 40px 70px #000a;font:800 clamp(1.3rem,4vw,3.6rem)/1 Syne,sans-serif}
+.phone{width:56%;aspect-ratio:9/18;border:6px solid #222;border-radius:34px;background:linear-gradient(#ff9ee8,#8b2cff 45%,#08080c 46%);transform:rotate(-9deg);display:flex;align-items:flex-end;padding:18px;font:700 1.7rem/1 Syne,sans-serif;box-shadow:0 40px 60px #0009}
+.poster{height:82%;aspect-ratio:3/4;background:#fff;color:#050505;padding:5%;transform:rotate(7deg);font:800 clamp(1.4rem,4.5vw,4.5rem)/.9 Syne,sans-serif;box-shadow:-60px 30px 0 #2457ff}
+.proj p{margin-top:14px;color:var(--mute)}.proj strong{display:block;color:#fff;font-size:1.2rem}
+.end{text-align:center;padding-top:22vh;background:radial-gradient(60% 55% at 50% 100%,#2457ff55,#8b2cff22 50%,transparent)}
+.end h2{font-size:clamp(2.7rem,9.5vw,10rem);text-transform:uppercase}.end .row{justify-content:center}
+.giant{font:800 13.2vw/1 Syne,sans-serif;text-align:center;margin-top:14vh;letter-spacing:-.04em}
+.cur{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px;border:1px solid #fff;border-radius:50%;pointer-events:none;z-index:50;mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s,background .25s;display:none}
+.cur.big{width:74px;height:74px;margin:-37px;background:#fff}
+@media(pointer:fine){.cur{display:block}body.on,body.on a{cursor:none}}
+.load{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;animation:out .7s 1.7s forwards}
+.load .logo{font-size:clamp(1.6rem,6vw,4rem);animation:track 1.6s both}
+@keyframes track{from{letter-spacing:.6em;opacity:0}}
+@keyframes out{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+.proj:nth-child(4){grid-column:1/-1}.proj:nth-child(4) .shot{aspect-ratio:16/7}.proj:nth-child(5){grid-column:1/span 5}.proj:nth-child(6){grid-column:7/span 6}.proj:nth-child(n+5) .shot{aspect-ratio:4/5}
+.banner{width:88%;padding:5%;background:linear-gradient(100deg,#fff 58%,#9fd0ff);color:#050505;font:800 clamp(1.5rem,6vw,6rem)/.95 Syne,sans-serif;box-shadow:0 30px 60px #0008;transform:rotate(-3deg)}
+.emblem{width:62%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:18px double #fff;font:800 clamp(2.5rem,7vw,6rem)/1 Syne,sans-serif}
+.card{width:66%;padding:14px;border-radius:22px;background:#fff;color:#050505;font-weight:600;transform:rotate(4deg);box-shadow:0 30px 60px #0009}.card i{display:block;aspect-ratio:1;border-radius:12px;margin-bottom:12px;background:radial-gradient(circle at 38% 32%,#fff,#9fd0ff 14%,#2457ff 38%,#1a0b45 58%,#e9e9f2 59%)}
+@media(max-width:760px){nav div:last-child a:not(:last-child){display:none}.person,.work{grid-template-columns:1fr}.person:nth-of-type(even) .art{order:0}.art{height:420px}.a2{height:auto}.proj,.proj:nth-child(n){grid-column:auto;margin:0}.stage{top:9vh;height:48vh}.rig{width:62vw}.line:nth-child(n){text-align:left}h1{font-size:11.2vw}.shape{opacity:.5;width:130px}.svc{border-radius:24px;padding:28px;min-height:62vh}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.load{display:none}}
+</style>
+</head>
+<body>
+<div class="load"><div class="logo"><i class="mark"></i>FRAMECODE</div></div>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const PHONES=[["Beket","+7 775 076 8410"],["Imran","+7 778 699 1706"],["Islambek","+7 775 357 7611"]];
+
+const html=htm.bind(React.createElement);
+const {motion,useScroll,useTransform}=window.Motion;
+const {useEffect,useRef}=React;
+
+const Reveal=({children,delay=0})=>html`<${motion.span} className="line" initial="a" whileInView="b" viewport=${{once:true}}><${motion.span} variants=${{a:{y:"110%"},b:{y:0}}} transition=${{duration:1,delay,ease:[.16,1,.3,1]}}>${children}<//><//>`;
+
+const team=[
+["IMRAN","Developer","The mind behind the code. Building powerful digital experiences.","</>","Imran turns designs into working websites. His focus is speed, clean code and interactions that feel natural on every screen.",["Websites and web apps","Motion and interaction","Performance and mobile"]],
+["BEKET","Designer","The eye behind the vision. Creating unforgettable visual identities.","◐","Beket shapes how a brand looks and feels, from the first logo sketch to the last social post, so every piece belongs to one family.",["Logos and identity systems","Interface design","Graphic design and art direction"]],
+["ISLAMBEK","Marketing & client acquisition","The connection between our creativity and the world. Finding opportunities and bringing clients to FRAMECODE.","↗","Islambek is often the first person you meet. He listens to what your business needs and connects it with the right work from our studio.",["Client conversations","Social media strategy","Partnerships and outreach"]]];
+const services=[
+["Web development","Fast, responsive websites and web apps, shaped around how your visitors move.","#2457ff","0"],
+["Brand identity & logo design","A mark, a palette and a voice that stay recognisable everywhere you appear.","#8b2cff","50%"],
+["Graphic design","Campaign visuals, posters and print that hold attention.","#c02ad8","0 50% 0 50%"],
+["Social media marketing","Content and campaigns that turn attention into conversations with clients.","#0a8fd8","50% 50% 0 50%"],
+["Banners & advertising","Banners for websites, social media and outdoor advertising that get your offer read at a glance.","#4b3cff","8px"],
+["Marketplace product cards","Product cards for marketplaces: clear photos, key benefits and a layout that helps shoppers choose.","#b02cff","24px 50%"]];
+
+function Person({p,i}){
+ const ref=useRef();const {scrollYProgress}=useScroll({target:ref,offset:["start end","end start"]});
+ const y=useTransform(scrollYProgress,[0,1],[80,-80]);
+ return html`<article className="person" ref=${ref}>
+  <div className=${"art a"+i} aria-hidden="true"><${motion.b} style=${{y}}>${p[3]}<//></div>
+  <div><h3><${Reveal}>${p[0]}<//></h3><p className="role">${p[1]}</p><p>${p[2]}</p><p className="bio">${p[4]}</p><ul>${p[5].map(x=>html`<li key=${x}>${x}</li>`)}</ul></div></article>`;
+}
+
+function App(){
+ const cur=useRef(),rig=useRef();
+ const {scrollY}=useScroll();const py=useTransform(scrollY,[0,800],[0,180]);
+ useEffect(()=>{
+  if(!matchMedia("(pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  let mag;
+  const move=e=>{
+   document.body.classList.add("on");
+   cur.current.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+   rig.current.style.setProperty("--mx",e.clientX/innerWidth-.5);
+   rig.current.style.setProperty("--my",e.clientY/innerHeight-.5);
+   cur.current.classList.toggle("big",!!e.target.closest("a"));
+   const m=e.target.closest(".mag");
+   if(mag&&mag!==m)mag.style.translate="0 0";
+   mag=m;
+   if(m){const r=m.getBoundingClientRect();m.style.translate=`${(e.clientX-r.left-r.width/2)*.2}px ${(e.clientY-r.top-r.height/2)*.3}px`;}
+   const s=e.target.closest(".svc");
+   if(s){const r=s.getBoundingClientRect();s.style.setProperty("--x",e.clientX-r.left+"px");s.style.setProperty("--y",e.clientY-r.top+"px");}
+  };
+  addEventListener("pointermove",move);return()=>removeEventListener("pointermove",move);
+ },[]);
+ return html`<${React.Fragment}>
+ <div className="aura"></div><div className="cur" ref=${cur}></div>
+ <nav><a className="logo" href="#top"><i className="mark"></i>FRAMECODE</a><div><a href="#about">About</a><a href="#team">Team</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+ <section className="hero" id="top">
+  <${motion.div} className="stage" style=${{y:py}} aria-hidden="true"><div className="rig" ref=${rig}>
+   <div className="core"></div>
+   <div className="spin">${[0,1,2,3].map(i=>html`<div key=${i} className="fr" style=${{"--i":i}}></div>`)}</div>
+   <i className="orb" style=${{"--s":"70px",left:"-28%",top:"12%"}}></i><i className="orb" style=${{"--s":"38px",right:"-22%",top:"-4%",animationDelay:"-3s"}}></i><i className="orb" style=${{"--s":"105px",right:"-32%",bottom:"0",animationDelay:"-5s"}}></i>
+  </div><//>
+  <h1 aria-label="We don’t just build websites. We build experiences.">
+   <${Reveal} delay=${1.8}>We don’t just<//><${Reveal} delay=${1.9}>build websites.<//><${Reveal} delay=${2}><span className="grad">We build</span><//><${Reveal} delay=${2.1}><span className="grad">experiences.</span><//></h1>
+  <div className="row"><p className="lead">A creative studio for brands that want to be remembered.</p><a className="mag" href="#contact">Start a project</a></div>
+ </section>
+ <section id="about"><h2><${Reveal}>About<//><${Reveal} delay=${.1}><span className="grad">FRAMECODE</span><//></h2>
+  <p className="big">We are a three-person creative studio where design, code and marketing work side by side from the first conversation.</p>
+  <div className="cols"><div><h3>Our name</h3><p>Frame is what people see: composition, identity, image. Code is what makes it move and work. We care about both equally.</p></div><div><h3>Our size</h3><p>You talk directly to the people doing the work. Your idea isn’t passed down a chain of managers.</p></div><div><h3>Our aim</h3><p>To give ambitious businesses a presence that looks distinctive and helps them win customers.</p></div></div></section>
+ <section id="team"><h2><${Reveal}>Three minds.<//><${Reveal} delay=${.1}>One frame.<//></h2>${team.map((p,i)=>html`<${Person} key=${i} p=${p} i=${i}/>`)}</section>
+ <section id="services"><h2><${Reveal}>What we make<//></h2>${services.map((s,i)=>html`<article key=${i} className="svc" style=${{"--c":s[2],"--i":i}}><i className="shape" style=${{borderRadius:s[3]}}></i><h3>${s[0]}</h3><p>${s[1]}</p></article>`)}</section>
+ <section id="process"><h2><${Reveal}>How we work<//></h2>${[["Discover","We talk about your business, audience and goals, then agree on scope, timing and price before work starts."],["Design","We set the visual direction and show it to you early. Your feedback shapes it before anything is built."],["Build","We develop and produce the real thing, and test it on phones and desktops."],["Launch","We put it live, hand everything over and plan how people will find it."]].map((s,i)=>html`<div className="step" key=${i}><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`)}</section>
+ <section id="values"><h2><${Reveal}>What we<//><${Reveal}>stand for<//></h2>${[["Craft first","Details such as spacing, timing and wording get real attention."],["Honest talk","We say what will help, what won’t, and what it takes."],["Made for you","Your brand gets its own direction, built around who you are."]].map(v=>html`<div className="val" key=${v[0]}><h3>${v[0]}</h3><p>${v[1]}</p></div>`)}</section>
+ <section id="work"><h2><${Reveal}>Concept work<//></h2><div className="work">
+  <div className="proj"><div className="shot" style=${{background:"linear-gradient(135deg,#2457ff,#07102e)"}}><div className="screen"><span className="grad">ORBITAL<br/>HOUSE</span></div></div><p><strong>Orbital House</strong>Sample project: architecture website</p></div>
+  <div className="proj"><div className="shot" style=${{background:"radial-gradient(circle at 50% 20%,#4b147f,#0b0512)"}}><div className="phone">after<br/>glow.</div></div><p><strong>Afterglow</strong>Sample project: social campaign</p></div>
+  <div className="proj"><div className="shot" style=${{background:"linear-gradient(200deg,#1b1b25,#08080c)"}}><div className="poster">MONO<br/>FORM<br/>◢◤</div></div><p><strong>Monoform</strong>Sample project: brand identity</p></div>
+  <div className="proj"><div className="shot" style=${{background:"linear-gradient(120deg,#8b2cff,#10308a)"}}><div className="banner">NEW SEASON.<br/>NEW LIGHT.</div></div><p><strong>Season launch</strong>Sample project: advertising banner</p></div>
+  <div className="proj"><div className="shot" style=${{background:"#0d1438"}}><div className="emblem">NV</div></div><p><strong>Nova</strong>Sample project: logo design</p></div>
+  <div className="proj"><div className="shot" style=${{background:"linear-gradient(160deg,#2457ff,#2a0d52)"}}><div className="card"><i></i>Wireless speaker<br/>Clear sound, compact size</div></div><p><strong>Product card</strong>Sample project: marketplace design</p></div>
+ </div></section>
+ <section id="faq"><h2><${Reveal}>Questions<//></h2>${[["How much does a project cost?","It depends on the scope. Tell us what you need and we’ll give you a quote before any work begins."],["How long does it take?","A logo, a website and a campaign all move at different speeds. We agree on a timeline with you at the start."],["What should I send first?","A few lines about your business, what you want to achieve and any examples you like."],["Can I order just one service?","Yes. Start with one, such as a logo, and add more when you’re ready."]].map(q=>html`<details key=${q[0]}><summary>${q[0]}</summary><p>${q[1]}</p></details>`)}</section>
+ <footer id="contact" className="end"><h2><${Reveal}>Your next<//><${Reveal} delay=${.1}>big idea<//><${Reveal} delay=${.2}><span className="grad">starts here.</span><//></h2>
+  <div className="row">${PHONES.map(([n,t])=>html`<a key=${n} className="mag" href=${"tel:"+t.replace(/ /g,"")}>${n}<br/>${t}</a>`)}</div>
+  <div className="giant grad" aria-hidden="true">FRAMECODE</div>
+  <p style=${{color:"var(--mute)"}}>© ${new Date().getFullYear()} FRAMECODE. <a href="#top">Back to top</a></p></footer>
+ <//>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>
